@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Luna 🌙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+        }
+
+        /* Heart Rain Effect */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            color: #ff4d6d;
+            user-select: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Page Transitions */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Page 1: Welcome */
+        #page1 {
+            background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+            z-index: 3;
+        }
+
+        h1.welcome-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            background: #fff;
+            color: #ff4d6d;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff4d6d;
+            color: #fff;
+        }
+
+        /* Page 2: Book Animation Note */
+        #page2 {
+            background: #fff5f7;
+            z-index: 2;
+            transform: rotateY(90deg);
+            transform-origin: left;
+        }
+
+        .note-container {
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff4d6d;
+            text-align: left;
+            position: relative;
+        }
+
+        .note-container h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .note-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-weight: 600;
+            color: #ff4d6d;
+            font-style: italic;
+        }
+
+        /* Page 3: Final */
+        #page3 {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            z-index: 1;
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        .final-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            padding: 20px;
+        }
+
+        .footer-credit {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* Page Logic classes */
+        .page-turned {
+            transform: rotateY(-180deg) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page-show {
+            transform: scale(1) !important;
+            opacity: 1 !important;
+        }
+
+        @media (max-width: 600px) {
+            h1.welcome-text { font-size: 2.5rem; }
+            .final-text { font-size: 2rem; }
+            .note-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1 -->
+    <div class="page" id="page1">
+        <h1 class="welcome-text">Welcome Maharani Ji</h1>
+        <button class="btn" onclick="goToNote()">Continue 💖</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="page2">
+        <div class="note-container">
+            <h2>A short note for U Luna</h2>
+            <div class="note-content">
+                Hey Luna 🌙 <br><br>
+                I’ve been meaning to tell you something for a while. You’re not just a nice person you’re the kind of soul that quietly makes everything brighter. The way you laugh so freely, the way you turn simple moments into happy memories, and the way your innocent heart shines through everything you do… it’s honestly beautiful. <br><br>
+                You have this natural, playful humor that makes people feel comfortable around you. Your cute, silly talks and your soft, kind nature make you impossible not to adore. There’s something so pure and genuine about you that makes my heart feel warm every time we talk. <br><br>
+                You’re bholi in the sweetest way, pyaari without even trying, and your presence feels calm and comforting — like moonlight on a peaceful night. Maybe that’s why calling you *Luna* feels so perfect… soft, glowing, and quietly magical. <br><br>
+                Never change who you are. Stay cheerful, stay kind, stay wonderfully you. The world feels better with your smile in it, and I feel lucky knowing someone as special as you.
+                <div class="signature">From <br> urr badatmeez 😌</div>
+            </div>
+        </div>
+        <button class="btn" style="margin-top: 20px;" onclick="goToFinal()">Continue ✨</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+        <h1 class="final-text">Don't be shy <br> Cuz you r luna for mee 🎀</h1>
+        <div class="footer-credit">Made by Badtameez</div>
+    </div>
+
+    <script>
+        // Heart Rain Logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Page Navigation Logic
+        function goToNote() {
+            document.getElementById('page1').classList.add('page-turned');
+            document.getElementById('page2').style.transform = 'rotateY(0deg)';
+        }
+
+        function goToFinal() {
+            document.getElementById('page2').style.transform = 'rotateY(-180deg)';
+            document.getElementById('page2').style.opacity = '0';
+            document.getElementById('page3').classList.add('page-show');
+        }
+    </script>
+</body>
+</html>
